@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezervo — Hotel Aurelia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header" class="header header--static">
+  <div class="container header__inner">
+    <a href="index.html" class="logo">AURELIA</a>
+    <nav class="nav">
+      <a href="index.html" data-i18n="booking.back">Kthehu te faqja kryesore</a>
+    </nav>
+    <div class="lang-toggle">
+      <button data-lang="sq" class="active">SQ</button>
+      <span>/</span>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== BOOKING HERO ===== -->
+<section class="booking-hero">
+  <div class="booking-hero__img">
+    <img id="roomHeroImg" src="" alt="">
+  </div>
+  <div class="booking-hero__overlay"></div>
+  <div class="booking-hero__content">
+    <p class="eyebrow" id="roomEyebrow">—</p>
+    <h1 id="roomTitle">—</h1>
+    <p id="roomDesc"></p>
+  </div>
+</section>
+
+<!-- ===== BOOKING BODY ===== -->
+<section class="section booking-page">
+  <div class="container booking-page__grid">
+
+    <div class="calendar-panel">
+      <p class="eyebrow eyebrow--dark" data-i18n="booking.selectDates">Zgjidh datat</p>
+      <p class="calendar-panel__instructions" data-i18n="booking.instructions">Kliko datën e hyrjes, pastaj datën e daljes.</p>
+
+      <div class="calendar">
+        <div class="calendar__nav">
+          <button id="prevMonth" aria-label="Muaji i kaluar">&#8249;</button>
+          <span id="calendarMonthLabel"></span>
+          <button id="nextMonth" aria-label="Muaji tjetër">&#8250;</button>
+        </div>
+        <div class="calendar__weekdays" id="calendarWeekdays"></div>
+        <div class="calendar__grid" id="calendarGrid"></div>
+        <div class="calendar__legend">
+          <span><i class="lg lg--selected"></i> <span data-i18n="booking.checkin">Hyrja</span> / <span data-i18n="booking.checkout">Dalja</span></span>
+          <span><i class="lg lg--booked"></i> <span id="bookedLabel">Zënë</span></span>
+        </div>
+      </div>
+
+      <div class="selected-dates" id="selectedDatesBox" hidden>
+        <div><span class="label" data-i18n="booking.checkin">Hyrja</span><strong id="checkinLabel">—</strong></div>
+        <div><span class="label" data-i18n="booking.checkout">Dalja</span><strong id="checkoutLabel">—</strong></div>
+        <button class="btn btn--ghost btn--sm" id="resetDates" data-i18n="booking.reset">Rifillo</button>
+      </div>
+    </div>
+
+    <div class="summary-panel">
+      <div id="priceSummary" class="price-summary" hidden>
+        <p class="eyebrow eyebrow--dark" data-i18n="booking.priceTitle">Përmbledhja e çmimit</p>
+        <div id="priceRows"></div>
+      </div>
+
+      <form id="bookingForm" class="booking-form" hidden>
+        <p class="eyebrow eyebrow--dark" data-i18n="booking.yourInfo">Të dhënat e tua</p>
+        <div class="form__field">
+          <label data-i18n="booking.name">Emri i plotë</label>
+          <input type="text" id="guestName" required>
+        </div>
+        <div class="form__field">
+          <label data-i18n="booking.phone">Numri i telefonit</label>
+          <input type="tel" id="guestPhone" required>
+        </div>
+        <div class="form__field">
+          <label data-i18n="booking.email">Email</label>
+          <input type="email" id="guestEmail" required>
+        </div>
+        <div id="bookingMsg" class="booking__msg"></div>
+        <button type="submit" class="btn btn--primary btn--wide" data-i18n="booking.confirm">Konfirmo rezervimin</button>
+      </form>
+
+      <div id="confirmationCard" class="confirmation" hidden></div>
+    </div>
+
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

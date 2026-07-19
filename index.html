@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Aurelia — Riviera Shqiptare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="loader" id="loader"><span>AURELIA</span></div>
+
+<!-- ===== HEADER / TABS ===== -->
+<header id="header" class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo">AURELIA</a>
+    <nav class="nav" id="nav">
+      <a href="#rreth-nesh" data-i18n="nav.about">Rreth nesh</a>
+      <a href="#dhomat" data-i18n="nav.rooms">Dhomat</a>
+      <a href="#restorant" data-i18n="nav.restaurant">Restoranti</a>
+      <a href="#bar" data-i18n="nav.bar">Bari</a>
+      <a href="#dhomat" class="nav__cta" data-i18n="nav.booking">Rezervime</a>
+    </nav>
+    <div class="lang-toggle">
+      <button data-lang="sq" class="active">SQ</button>
+      <span>/</span>
+      <button data-lang="en">EN</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Hap menunë"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="hero">
+  <div class="hero__bg">
+    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1800&q=80" alt="Hotel Aurelia" onerror="this.parentElement.classList.add('img-fallback')">
+  </div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <p class="eyebrow" data-i18n="hero.eyebrow">Riviera Shqiptare</p>
+    <h1 class="hero__title">
+      <span data-i18n="hero.title1">Deti përpara,</span>
+      <span data-i18n="hero.title2">qetësia brenda</span>
+    </h1>
+    <p class="hero__lead" data-i18n="hero.lead">Hotel Aurelia bashkon pamjen drejt detit me dizajn modern minimalist.</p>
+    <div class="hero__actions">
+      <button class="btn btn--primary" onclick="document.getElementById('dhomat').scrollIntoView({behavior:'smooth'})" data-i18n="hero.cta">Shiko dhomat</button>
+    </div>
+    <ul class="hero__reasons">
+      <li><i class="dot"></i><span data-i18n="hero.reason1">Pamje direkt nga deti</span></li>
+      <li><i class="dot"></i><span data-i18n="hero.reason2">Kuzhinë mesdhetare autentike</span></li>
+      <li><i class="dot"></i><span data-i18n="hero.reason3">Spa & bar deri vonë</span></li>
+      <li><i class="dot"></i><span data-i18n="hero.reason4">Shërbim personal 24/7</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== RRETH NESH ===== -->
+<section id="rreth-nesh" class="section about">
+  <div class="container about__grid">
+    <div class="about__text">
+      <p class="eyebrow eyebrow--dark" data-i18n="about.eyebrow">Rreth nesh</p>
+      <h2 class="section__title" data-i18n="about.title">Historia jonë</h2>
+      <p class="about__desc" data-i18n="about.text">Hotel Aurelia lindi nga dëshira...</p>
+      <div class="about__stats">
+        <div><span class="num">24</span><span class="label" data-i18n="about.stat1">dhoma boutique</span></div>
+        <div><span class="num">4.9</span><span class="label" data-i18n="about.stat2">vlerësim mesatar</span></div>
+        <div><span class="num">40</span><span class="label" data-i18n="about.stat3">metra nga deti</span></div>
+      </div>
+    </div>
+    <div class="about__img">
+      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80" alt="Hotel Aurelia" onerror="this.parentElement.classList.add('img-fallback')">
+    </div>
+  </div>
+</section>
+
+<!-- ===== DHOMAT ===== -->
+<section id="dhomat" class="section section--alt">
+  <div class="container">
+    <p class="eyebrow eyebrow--dark" data-i18n="rooms.eyebrow">Qëndrimi</p>
+    <h2 class="section__title" data-i18n="rooms.title">Dhomat</h2>
+    <p class="section__lead" data-i18n="rooms.lead">Zgjidh formatin që të përshtatet.</p>
+    <div id="roomsList"></div>
+  </div>
+</section>
+
+<!-- ===== RESTORANT ===== -->
+<section id="restorant" class="section section--split">
+  <div class="container split">
+    <div class="split__text">
+      <p class="eyebrow eyebrow--dark" data-i18n="restaurant.eyebrow">Shija</p>
+      <h2 class="section__title" data-i18n="restaurant.title">Restoranti</h2>
+      <p data-i18n="restaurant.text">Kuzhinë mesdhetare...</p>
+    </div>
+    <div class="carousel" id="restaurantCarousel">
+      <div class="carousel__track"></div>
+      <div class="carousel__dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BAR ===== -->
+<section id="bar" class="section section--split section--reverse">
+  <div class="container split split--reverse">
+    <div class="carousel" id="barCarousel">
+      <div class="carousel__track"></div>
+      <div class="carousel__dots"></div>
+    </div>
+    <div class="split__text">
+      <p class="eyebrow eyebrow--dark" data-i18n="bar.eyebrow">Pauza</p>
+      <h2 class="section__title" data-i18n="bar.title">Bari</h2>
+      <p data-i18n="bar.text">Koktej-e artizanale...</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="logo logo--footer">AURELIA</p>
+      <p class="footer__addr">Riviera Shqiptare, Sarandë, Shqipëri</p>
+    </div>
+    <div class="footer__col">
+      <p class="footer__heading" data-i18n="footer.heading.contact">Kontakt</p>
+      <p>+355 69 000 0000</p>
+      <p>info@hotelaurelia.al</p>
+    </div>
+    <div class="footer__col">
+      <p class="footer__heading" data-i18n="footer.heading.follow">Ndiqni</p>
+      <p>@hotelaurelia</p>
+    </div>
+  </div>
+  <p class="footer__bottom">© 2026 Hotel Aurelia. <span data-i18n="footer.rights">Të gjitha të drejtat e rezervuara.</span></p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
